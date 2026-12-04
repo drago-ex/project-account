@@ -1,11 +1,11 @@
 {templateType App\Presentation\Account\AccountTemplate}
 
 {block content}
-	{* who is signed in *}
+
 	<div class="content-box mb-3">
 		<header class="mb-4 pb-2 border-bottom">
-			<h1 n:block="title" class="h5 mb-1">{_'Account'}</h1>
-			<p class="small text-body-secondary mb-0">{_'Manage your personal information and account security.'}</p>
+			<h1 n:block="title" class="h5 mb-1">{='Account'|translate}</h1>
+			<p class="small text-body-secondary mb-0">{='Manage your personal information and account security.'|translate}</p>
 		</header>
 
 		{* a snippet: the name changes when the profile is saved, so its variables are set inside *}
@@ -32,8 +32,8 @@
 		<div class="col-xl-6">
 			<div class="content-box h-100">
 				<header class="mb-4 pb-2 border-bottom">
-					<h2 class="h5 mb-1">{_'Profile information'}</h2>
-					<p class="small text-body-secondary mb-0">{_'Update the name and email address used for your account.'}</p>
+					<h2 class="h5 mb-1">{='Profile information'|translate}</h2>
+					<p class="small text-body-secondary mb-0">{='Update the name and email address used for your account.'|translate}</p>
 				</header>
 
 				{snippet profile}
@@ -42,11 +42,11 @@
 						{block form}
 							{include input, name: 'username'}
 							<div class="col-12 form-error">
-								{label email, class => 'form-label fw-semibold' /}
-								{input email, class => 'form-control', aria-describedby => 'account-email-help'}
-								<div class="form-text" id="account-email-help">{_'Changing the email address requires your current password.'}</div>
+								{label email, class: 'form-label fw-semibold' /}
+								{input email, class: 'form-control', aria-describedby: 'account-email-help'}
+								<div class="form-text" id="account-email-help">{='Changing the email address requires your current password.'|translate}</div>
 							</div>
-							{include password-toggle, name: 'currentPassword'}
+							{include password, name: 'currentPassword'}
 							<div class="col-12 d-flex justify-content-end">
 								{include submit, name: 'send'}
 							</div>
@@ -59,21 +59,27 @@
 		<div class="col-xl-6">
 			<div class="content-box h-100">
 				<header class="mb-4 pb-2 border-bottom">
-					<h2 class="h5 mb-1">{_'Change password'}</h2>
-					<p class="small text-body-secondary mb-0">{_'Use a strong password to keep your account protected.'}</p>
+					<h2 class="h5 mb-1">{='Change password'|translate}</h2>
+					<p class="small text-body-secondary mb-0">{='Use a strong password to keep your account protected.'|translate}</p>
 				</header>
 
 				{snippet changePassword}
 					{embed '../Accessory/Widget/@form.latte', class: 'ajax', name: 'changePassword', najaHistory: 'off'}
 						{import '../Accessory/Widget/@form-password.latte'}
 						{block form}
-							{include password-toggle, name: 'currentPassword'}
+							{include password, name: 'currentPassword'}
 							{* the new password shows its strength while it is typed (the module strength of compostrap) *}
 							<div class="col-12 form-error">
-								{label password, class => 'form-label fw-semibold' /}
+								{label password, class: 'form-label fw-semibold' /}
 								<div class="password-toggle">
-									{input password, class => 'form-control', aria-describedby => 'account-strength'}
-									<button type="button" class="password-toggle-btn" data-password-toggle aria-label="{_'Show password'}" aria-pressed="false"></button>
+									{input password, class: 'form-control', aria-describedby: 'account-strength'}
+									<button
+										type="button"
+										class="password-toggle-btn"
+										aria-label="{='Show password'|translate}"
+										aria-pressed="false"
+										data-password-toggle
+									></button>
 								</div>
 								<div class="strength" data-bs-strength>
 									<div class="strength-segment"></div>
@@ -83,7 +89,7 @@
 								</div>
 								<span class="strength-text" id="account-strength" aria-live="polite"></span>
 							</div>
-							{include password-toggle, name: 'verify'}
+							{include password, name: 'verify'}
 							<div class="col-12 d-flex justify-content-end">
 								{include submit, name: 'send'}
 							</div>

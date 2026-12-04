@@ -11,7 +11,8 @@
 - The page takes the frame of the compostrap module `dashboard` without a sidebar (`navbar navbar-content`, `content-box`); the three
   `account-*` classes of `account.scss` only set the width and the footer. The user menu of the navbar (`navbar-user`: website,
   administration, theme as `btn-group-segmented` with `data-theme-value`, sign out) replaces the dropdown widgets; the link to the
-  administration is shown by `Privilege::isAllowed()`, which is false also in a project without the backend.
+  administration is shown by `Privilege::isAllowed()`, which is false also in a project without the backend. The brand and the
+  language switch are those of drago-ui (`Accessory/Widget/@brand.latte`, `Accessory/Widget/@nav-lang.latte`), the same design in the navbar.
 - The forms stand next to each other (no tabs). The new password is written in the template with the strength meter (`strength` +
   `strength-text`), like in project-auth: the names of the levels and `PasswordPolicy::MinLength` are data attributes of the body, which
   `account.js` passes to `Strength.init()`.

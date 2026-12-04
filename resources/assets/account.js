@@ -1,12 +1,13 @@
 // these JS + SCSS will be automatically available after installing the package
 import { registerNajaExtensions } from './core/base.js';
-import Spinner from './naja/spinner.js';
-import HyperlinkDisable from './naja/hyperlink-disable.js';
 
-// drago-ex extensions
-import { SubmitButtonDisable } from 'drago-form';
-import { ToastHandler } from 'drago-application';
-import { BootstrapDropdowns } from 'drago-component';
+// Naja extensions of drago-ui
+import {
+	LinkDisableHandler,
+	SpinnerHandler,
+	SubmitDisableHandler,
+	ToastHandler,
+} from 'drago-ui/widget';
 
 // compostrap: the theme switch of the user menu, the button that shows a password and the meter of the strength
 // of a new password
@@ -28,9 +29,8 @@ Strength.init({
 });
 
 registerNajaExtensions(
-	Spinner,
-	HyperlinkDisable,
-	SubmitButtonDisable,
+	LinkDisableHandler,
+	SpinnerHandler,
+	SubmitDisableHandler,
 	ToastHandler,
-	BootstrapDropdowns
 );
