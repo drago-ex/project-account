@@ -3,7 +3,7 @@ parameters:
 	# descriptions for the permissions page of drago-ex/project-permission
 	permissionLabels:
 		Account:
-			default: Account page
+			view: Account page
 			profile: Changing the name and email address
 			changePassword: Changing the password
 

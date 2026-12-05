@@ -3,6 +3,7 @@ import { registerNajaExtensions } from './core/base.js';
 
 // Naja extensions of drago-ui
 import {
+	ErrorToastHandler,
 	LinkDisableHandler,
 	SpinnerHandler,
 	SubmitDisableHandler,
@@ -29,6 +30,7 @@ Strength.init({
 });
 
 registerNajaExtensions(
+	ErrorToastHandler,
 	LinkDisableHandler,
 	SpinnerHandler,
 	SubmitDisableHandler,

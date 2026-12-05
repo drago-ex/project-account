@@ -61,7 +61,7 @@
 				<ul class="dropdown-menu dropdown-menu-end">
 					<li><a n:href=":Front:Home:" class="dropdown-item"><i class="bi bi-globe me-2" aria-hidden="true"></i>{='Homepage'|translate}</a></li>
 					{* only for a user who may open it; false also in a project without the administration *}
-					<li n:if="Drago\Permission\Privilege::isAllowed($user, 'Backend:Admin', 'default')">
+					<li n:if="Drago\Permission\PrivilegeResolver::isAllowed($user, 'Backend:Admin', 'view')">
 						<a n:href=":Backend:Admin:" class="dropdown-item">
 							<i class="bi bi-house-door me-2" aria-hidden="true"></i>{='Administration'|translate}
 						</a>
