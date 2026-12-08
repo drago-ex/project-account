@@ -23,7 +23,8 @@
 ## How it works
 - It uses the user model of project-auth (repository, password policy, email verification). Changing the password
   generates a new user token, which ends the other sessions, and signs the current session in again with it.
-- Form limits must match the `users` columns of project-auth (name 50, email 254 characters).
+- Form limits must match project-auth: the name as its sign-up (50, `UserEntity::ColumnUsernameSize`), the email as the
+  `users` column of project-permission (254).
 - project-auth must not know this package (no `class_exists()` checks there).
 
 ## Commands

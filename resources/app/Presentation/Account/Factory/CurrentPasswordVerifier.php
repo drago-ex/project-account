@@ -3,7 +3,7 @@
 namespace App\Presentation\Account\Factory;
 
 use App\Model\User\UserEntity;
-use App\Presentation\Sign\RateLimiter;
+use Drago\Utils\RateLimiter;
 use Nette\Security\Passwords;
 use Throwable;
 

@@ -6,7 +6,7 @@
 
 use App\Model\User\UserEntity;
 use App\Presentation\Account\Factory\CurrentPasswordVerifier;
-use App\Presentation\Sign\RateLimiter;
+use Drago\Utils\RateLimiter;
 use Nette\Caching\Storages\MemoryStorage;
 use Nette\Security\Passwords;
 use Tester\Assert;
